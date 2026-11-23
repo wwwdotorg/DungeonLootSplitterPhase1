@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="author" content="Maxwell Edegbe">
+    <link rel="stylesheet" href="./css/style.css">
+    <script src="./js/script.js" defer></script>
+    <title>Split Dungeon</title>
+  </head>
+  <body>
+    <h1> Dungeon Loot Splitter </h1>
+    <main>
+        <div class="container">
+            <section class="child">
+                <h2>Party Setup</h2>
+                <label for="partyNumber">Number of Party Members</label>
+                <input type="number" id="partyNumber" min="1" step="1">
+            </section>
+
+            <section class="child">
+                <h2>Add Loot</h2>
+                <label for="lootName">Loot Item Name</label>
+                <input type="text" id="lootName" name="lootName">
+                <label for="lootValue">Loot Item Value</label>
+                <input type="number" id="lootValue" name="lootValue" min="1" step="1">
+                <button type="button" id="addLoot">Add Loot</button>
+                <p id="output1" aria-live="polite"></p>
+            </section>
+
+            <section class="child" id="resultTable">
+                <h2>Loot List</h2>
+                <div id="results">
+                    <table>
+                        <caption>Original loot list</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Order</th>
+                                <th scope="col">Name</th>
+                                <th scope="col">Value</th>
+                            </tr>
+                        </thead>
+                        <tbody id="output2"></tbody>
+                    </table>
+                </div>
+                <h2>Total Value</h2>
+                <p id="output3" aria-live="polite"></p>
+
+            </section>
+
+            <section class="child">
+                <h2>Split Loot</h2>
+                <button type="button" id="splitLoot">Split Loot</button>
+                <div>
+                    <h2>Total Value</h2>
+                    <p id="output5" aria-live="polite"></p>
+
+                    <h2>Loot Per Party Member</h2>
+                    <div id="results2">
+                        <table>
+                            <caption>Loot per party member</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Order</th>
+                                    <th scope="col">Name</th>
+                                    <th scope="col">Value</th>
+                                </tr>
+                            </thead>
+                            <tbody id="output4"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+        <section class="child" id="logic">
+            <h2>Logic Explanation</h2>
+            <p>
+                I had to decide which values belonged outside the functions to
+                preserve state. I also had to use loops to check for duplicate 
+                loot, sort the items, create table rows, and calculate totals. 
+                For the split, I created a separate table and divided each loot 
+                value by the number of party members so that the original loot 
+                values remained unchanged.
+            </p>
+        </section>
+    </main>
+
+    <!-- Debugging reflections
+         What I noticed is that the major changes was being able to use see what values needed to stay in the function and 
+         the ones that couldn't stay in the function. Then finding out a way to one preserve previous order of the array
+         was a big challenge. I had a whole great difficulties in creating elements and appending them in a manner that
+         would be safe. I went through a lot of roadblocks especially when trying to make sure that i did not pass objects
+         as strings or vice versa. Then a lot of the transition from while use to an event handler that reacts when someone
+         clicks the submit button in the form. I also added a split loot process that checks the party size, builds a separate
+         split table with a loop, and divides each item value without changing the original loot list.
+    -->
+  </body>
+</html>

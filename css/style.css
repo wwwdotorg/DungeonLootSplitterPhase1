@@ -1,0 +1,103 @@
+/* Basic page styling */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 20px;
+    background-color:rgb(192, 245, 245);
+    background-blend-mode: multiply;
+}
+
+
+h1, h2 {
+    text-align: center;
+}
+
+.child {
+    display: flex;
+    flex-direction: column;
+    margin: 10px;
+    padding: 20px;
+    background-color: bisque;
+    
+}
+
+.container{
+    display: grid;
+    grid-template-columns: 1fr;
+    margin: 20px;
+    margin-bottom: 15px;
+}
+
+
+button, input[type="text"], input[type="number"]{
+    min-width: 150px;
+    min-height: 40px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+button{
+    background-color: rgb(190, 110, 224);
+    border-color: transparent;
+}
+#output1 {
+    color:crimson
+}
+#results, #results2{
+    display: flex;
+    align-items: center;
+    background-color: transparent;
+    min-width: 200px;
+}
+#results2{
+    justify-content: center;
+    width: 100%;
+}
+#output5{
+    width: 100%;
+    text-align: center;
+}
+#resultTable{
+    min-height: 500px;
+    align-items: center;
+}
+table{
+    font-size: 18px;
+    min-width: 200px;
+    vertical-align: center;
+}
+td, tr{
+    text-align: center;
+    vertical-align: middle;
+}
+h2{
+    font-weight: 200;
+}
+#logic {
+    margin: 30px;
+    margin-top: 0px;
+}
+
+@media (min-width: 768px){
+    .container{
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        max-width: 860px;
+        margin: 20px auto 15px;
+    }
+
+    .child{
+        margin: 0;
+    }
+
+    #logic{
+        max-width: 860px;
+        margin: 0 auto;
+    }
+}
+
